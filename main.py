@@ -20,7 +20,7 @@ def calculate_prop():
     bigram = {}
 
     for section in data:
-        for word in section.split(""):
+        for word in section.split():
             total_words += 1
             if (unigram.get(word) == None):
                 unigram[word] = 1
@@ -30,7 +30,7 @@ def calculate_prop():
     #bygramCalculation
     for section in data:
         words = section.split()
-        for indx in range(len(section.split(" "))-1):
+        for indx in range(len(section.split())-1):
             key = f"{words[indx+1]}|{words[indx]}"
             if (bigram.get(key) == None):
                 bigram[key] = 1
