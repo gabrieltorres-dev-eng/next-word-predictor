@@ -1,5 +1,5 @@
 import re
-
+from operator import itemgetter
 
 #calculate prob of ngram
 def calculate_prop():
@@ -52,9 +52,21 @@ def calculate_prop():
             fb.write(f"{word},{bigram[word]}\n")
 
 
+def calculate_ngram_next_word(last_word):
+    most_probable_words = []
+    if last_word == "":
+        with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:
+            word = fb.readline().strip().split(",")
+            most_probable_words.append([word[0], word[1]])
+        most_probable_words.sort(key=itemgetter(1))
+        return most_probable_words[-1][0]
+    else:
+        #temp
+        return -1
 
 def main():
-    calculate_prop()
+    #calculate_prop()
+    pass
 
 if __name__ == "__main__":
     main()
