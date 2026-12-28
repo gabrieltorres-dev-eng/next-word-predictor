@@ -27,6 +27,20 @@ def calculate_prop():
             else:
                 unigram[word] += 1
 
+    #bygramCalculation
+    for section in data:
+        for indx in range(len(section.split(" "))-1):
+            key = f"{section.split(" ")[indx+1]}|{section.split(" ")[indx]}"
+            if (bigram.get(key) == None):
+                bigram[key] = 1
+            else:
+                bigram[key] += 1
+
+    for key in bigram:
+        bigram[key] = bigram[key] / unigram[key.split("|")[1]]
+
+
+
 
     with open("./probabilities_data/unigram.csv", "w", encoding="utf-8") as fb:
         for word in unigram:
