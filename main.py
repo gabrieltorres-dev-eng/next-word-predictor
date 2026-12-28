@@ -29,8 +29,9 @@ def calculate_prop():
 
     #bygramCalculation
     for section in data:
+        words = section.split()
         for indx in range(len(section.split(" "))-1):
-            key = f"{section.split(" ")[indx+1]}|{section.split(" ")[indx]}"
+            key = f"{words[indx+1]}|{words[indx]}"
             if (bigram.get(key) == None):
                 bigram[key] = 1
             else:
