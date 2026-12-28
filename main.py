@@ -46,7 +46,9 @@ def calculate_prop():
         for word in unigram:
             fb.write(f"{word},{unigram[word]/total_words}\n")
 
-
+    with open("./probabilities_data/bygram.csv", "w", encoding="utf-8") as fb:
+        for word in bigram:
+            fb.write(f"{word},{bigram[word]}\n")
 
 
 
