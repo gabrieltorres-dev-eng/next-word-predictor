@@ -85,12 +85,7 @@ def calculate_ngram_next_word(last_word, unigram, bigram):
         return words[:10]
 
 def main():
-    #calculate_prop()
-    #test case
-    unigram = load_unigram()
-    bigram = load_bigram()
-    print(calculate_ngram_next_word("house",unigram, bigram))
-    print(calculate_ngram_next_word("thijbukn",unigram, bigram))
+    pass
 
 if __name__ == "__main__":
     main()
