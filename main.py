@@ -116,9 +116,19 @@ def load_wordlist():
 
     return textdic
 
-def vectorize(contextstring, wordlist):
-    pass
+def decayfunc(length, index):
+    return math.exp(-1*(length-index))
 
+def vectorize(contextstring, wordlist):
+    vector = numpy.array([0.0] * 5000, dtype=numpy.float32)
+    words = contextstring.lower().split()
+    length = len(words)
+    for index in range(length):
+        if wordlist.get(words[index]) == None:
+            vector[0] += decayfunc(length, index)
+        else:
+            vector[wordlist[words[index]]] += decayfunc(length, index)
+    return vector
 
 def main():
     save_top_5k()
