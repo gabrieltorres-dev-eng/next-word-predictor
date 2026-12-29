@@ -73,7 +73,7 @@ def calculate_ngram_next_word(last_word):
             if words[indx][0].endswith(f"|{last_word}") == True:
                 final_words.append(words[indx])
 
-        words.sort(key=itemgetter(1),reverse=True)
+        final_words.sort(key=itemgetter(1),reverse=True)
         return final_words[:10]
 
 def main():
