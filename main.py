@@ -87,8 +87,29 @@ def calculate_ngram_next_word(last_word, unigram, bigram):
 
         return words
 
+
+
+def save_top_5k():
+    words = []
+    with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:
+        for line in fb:
+            word = line.strip().split(",")
+            words.append([word[0], float(word[1])])
+
+    words.sort(key=itemgetter(1), reverse=True)
+
+    with open("./probabilities_data/wordlist5k.txt", "w", encoding="utf-8") as fb:
+        fb.write("<none>")
+        for tok in words[:4999]:
+            if tok[0] != "":
+                fb.write(f"\n{tok[0]}")
+
+
+
+
+
 def main():
-    pass
+    save_top_5k()
 
 if __name__ == "__main__":
     main()
