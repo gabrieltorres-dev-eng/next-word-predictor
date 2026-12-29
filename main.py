@@ -70,6 +70,9 @@ def load_bigram():
             if current not in bigram:
                 bigram[current] = {}
             bigram[current][next_word] = float(prob)
+
+    for current in bigram:
+        bigram[current] = sorted(bigram[current].items(), key=itemgetter(1), reverse=True)
     return bigram
 
 
@@ -81,7 +84,7 @@ def calculate_ngram_next_word(last_word, unigram, bigram):
         words = bigram.get(last_word)
         if words == None:
             return calculate_ngram_next_word("",unigram,bigram)
-        words = sorted(words.items(), key=itemgetter(1), reverse=True)
+
         return words[:10]
 
 def main():
