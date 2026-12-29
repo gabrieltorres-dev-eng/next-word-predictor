@@ -47,26 +47,39 @@ def calculate_prop():
         for word in unigram:
             fb.write(f"{word},{unigram[word]/total_words}\n")
 
-    with open("./probabilities_data/bygram.csv", "w", encoding="utf-8") as fb:
+    with open("probabilities_data/bigram.csv", "w", encoding="utf-8") as fb:
         for word in bigram:
             fb.write(f"{word},{bigram[word]}\n")
 
 
 def calculate_ngram_next_word(last_word):
-    most_probable_words = []
+    words = []
     if last_word == "":
         with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:
-            word = fb.readline().strip().split(",")
-            most_probable_words.append([word[0], word[1]])
-        most_probable_words.sort(key=itemgetter(1))
-        return most_probable_words[-1][0]
+            for line in fb:
+                word = line.strip().split(",")
+                words.append([word[0], float(word[1])])
+
+        words.sort(key=itemgetter(1),reverse=True)
+        return words[:10]
     else:
-        #temp
-        return -1
+        with open("./probabilities_data/bigram.csv", "r", encoding="utf-8") as fb:
+            for line in fb:
+                word = line.strip().split(",")
+                words.append([word[0], float(word[1])])
+
+        final_words = []
+        for indx in range(len(words)):
+            if words[indx][0].endswith(f"|{last_word}") == True:
+                final_words.append(words[indx])
+
+        words.sort(key=itemgetter(1),reverse=True)
+        return final_words[:10]
 
 def main():
     #calculate_prop()
-    pass
+    #test case
+    print(calculate_ngram_next_word("house"))
 
 if __name__ == "__main__":
     main()
