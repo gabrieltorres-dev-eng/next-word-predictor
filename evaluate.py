@@ -11,6 +11,7 @@ def evaluate_ngram_next_word():
     unigram = main.load_unigram()
     bigram = main.load_bigram()
     correct_count = 0
+    top_10_correct = 0
     total_words = 0
     for paragraph in data:
         words = paragraph.split(" ")
@@ -20,6 +21,15 @@ def evaluate_ngram_next_word():
             if expected_word[0][0] == words[indx+1]:
                 correct_count += 1
 
-    return (correct_count / total_words) * 100
+            if len(expected_word) >= 10:
+                for i in range(10):
+                    if expected_word[i][0] == words[indx+1]:
+                        top_10_correct += 1
+            else:
+                for i in range(len(expected_word)):
+                    if expected_word[i][0] == words[indx+1]:
+                        top_10_correct += 1
+
+    return [(correct_count/total_words)*100, (top_10_correct/total_words)*100]
 
 print(evaluate_ngram_next_word())

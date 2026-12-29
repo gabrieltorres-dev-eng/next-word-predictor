@@ -79,13 +79,13 @@ def load_bigram():
 def calculate_ngram_next_word(last_word, unigram, bigram):
     last_word = last_word.lower().strip()
     if last_word == "":
-        return unigram[:10]
+        return unigram
     else:
         words = bigram.get(last_word)
         if words == None:
             return calculate_ngram_next_word("",unigram,bigram)
 
-        return words[:10]
+        return words
 
 def main():
     pass
