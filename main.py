@@ -51,35 +51,46 @@ def calculate_prop():
         for word in bigram:
             fb.write(f"{word},{bigram[word]}\n")
 
-
-def calculate_ngram_next_word(last_word):
+def load_unigram():
     words = []
+    with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:
+        for line in fb:
+            word = line.strip().split(",")
+            words.append([word[0], float(word[1])])
+
+    words.sort(key=itemgetter(1), reverse=True)
+    return words
+
+def load_bigram():
+    bigram = {}
+    with open("./probabilities_data/bigram.csv", "r", encoding="utf-8") as fb:
+        for line in fb:
+            key, prob = line.strip().split(",")
+            next_word, current = key.split("|")
+            if current not in bigram:
+                bigram[current] = {}
+            bigram[current][next_word] = float(prob)
+    return bigram
+
+
+def calculate_ngram_next_word(last_word, unigram, bigram):
+    last_word = last_word.lower().strip()
     if last_word == "":
-        with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:
-            for line in fb:
-                word = line.strip().split(",")
-                words.append([word[0], float(word[1])])
-
-        words.sort(key=itemgetter(1),reverse=True)
-        return words[:10]
+        return unigram[:10]
     else:
-        with open("./probabilities_data/bigram.csv", "r", encoding="utf-8") as fb:
-            for line in fb:
-                word = line.strip().split(",")
-                words.append([word[0], float(word[1])])
-
-        final_words = []
-        for indx in range(len(words)):
-            if words[indx][0].endswith(f"|{last_word}") == True:
-                final_words.append([words[indx][0].split("|")[0],words[indx][1]])
-
-        final_words.sort(key=itemgetter(1),reverse=True)
-        return final_words[:10]
+        words = bigram.get(last_word)
+        if words == None:
+            return calculate_ngram_next_word("",unigram,bigram)
+        words = sorted(words.items(), key=itemgetter(1), reverse=True)
+        return words[:10]
 
 def main():
     #calculate_prop()
     #test case
-    print(calculate_ngram_next_word("house"))
+    unigram = load_unigram()
+    bigram = load_bigram()
+    print(calculate_ngram_next_word("house",unigram, bigram))
+    print(calculate_ngram_next_word("thijbukn",unigram, bigram))
 
 if __name__ == "__main__":
     main()
