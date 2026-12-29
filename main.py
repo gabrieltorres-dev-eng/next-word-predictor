@@ -1,6 +1,7 @@
+import math
 import re
 from operator import itemgetter
-
+import numpy
 #calculate prob of ngram
 def calculate_prop():
     data = ""
@@ -99,13 +100,24 @@ def save_top_5k():
     words.sort(key=itemgetter(1), reverse=True)
 
     with open("./probabilities_data/wordlist5k.txt", "w", encoding="utf-8") as fb:
-        fb.write("<none>")
-        for tok in words[:4999]:
-            if tok[0] != "":
-                fb.write(f"\n{tok[0]}")
+        fb.write("<none>,0")
+        for index in range(len(words[:4999])):
+            if words[index][0] != "":
+                fb.write(f"\n{words[index][0]},{index+1}")
 
+def load_wordlist():
+    text = []
+    with open("./probabilities_data/wordlist5k.txt", "r", encoding="utf-8") as fb:
+        text += fb.read().split("\n")
 
+    textdic = {}
+    for part in text:
+        textdic[part.split(",")[0]] = int(part.split(",")[1])
 
+    return textdic
+
+def vectorize(contextstring, wordlist):
+    pass
 
 
 def main():
