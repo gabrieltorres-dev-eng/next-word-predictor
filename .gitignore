@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .env
 textdata/
+model_data/
+*.npy

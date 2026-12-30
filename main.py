@@ -119,7 +119,7 @@ def load_wordlist():
     return textdic
 
 def decayfunc(length, index):
-    return math.exp(-1*(length-index))
+    return math.exp(-.5*(length-index))
 
 def vectorize(contextstring, wordlist):
     vector = numpy.array([0.0] * 5000, dtype=numpy.float32)
@@ -151,7 +151,7 @@ def train_step(W, b, x, expected_result_index, L_rate):
             b[indexC] = b[indexC] - L_rate * (p[indexC])
             for indexR in used:
                 W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC]) * x[indexR]
-    return -math.log(p[expected_result_index], math.e)
+    return -math.log(p[expected_result_index])
 
 def train_model(L_rate, textdic):
     W = numpy.zeros((5000,5000), dtype=numpy.float32)
@@ -159,7 +159,7 @@ def train_model(L_rate, textdic):
     data = ""
     with open("./textdata/corpus.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
-    data = data.split("\n\n")
+    data = data.split("\n\n")[:20000]
     loss = 0
     best_loss = float("inf")
     count = 0
@@ -176,8 +176,8 @@ def train_model(L_rate, textdic):
         if (paragraph_num % max(1,round(len(data)/100))) == 0:
             print(f"Training {paragraph_num}/{len(data)}% done with an average loss of {loss/count}\n")
             if (loss/count) <= best_loss:
-                numpy.save(f"./model_data/HLoss({loss/count})W.npy", W)
-                numpy.save(f"./model_data/HLoss({loss/count})b.npy", b)
+                numpy.save(f"./model_data/HLossW.npy", W)
+                numpy.save(f"./model_data/HLossb.npy", b)
                 best_loss = loss/count
             count = 0
             loss = 0
@@ -191,7 +191,7 @@ def train_model(L_rate, textdic):
 
 def main():
     dictionary = load_wordlist()
-    train_model(0.0002,dictionary)
+    train_model(0.05,dictionary)
 
 if __name__ == "__main__":
     main()
