@@ -162,10 +162,12 @@ def train_model(L_rate, textdic):
     for paragraph_num in range(len(data)):
         words = data[paragraph_num].split()
         for index in range(len(words)-1):
+            if words[index+1] not in textdic:
+                continue
             expected_result_index = textdic[words[index+1]]
             x = vectorize(" ".join(words[0:(index+1)]), textdic)
             loss = train_step(W, b, x, expected_result_index, L_rate)
-        if (paragraph_num % round(len(data)/100)) == 0:
+        if (paragraph_num % max(1,round(len(data)/100))) == 0:
             print(f"Training {paragraph_num}/{len(data)}% done with a loss of {loss}\n")
 
 
