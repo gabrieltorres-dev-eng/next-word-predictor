@@ -8,7 +8,7 @@ def evaluate_ngram_next_word():
     with open("./textdata/evaltext.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
 
-    data = data.split("\n\n")[:1000]
+    data = data.split("\n\n")
     unigram = main.load_unigram()
     bigram = main.load_bigram()
     correct_count = 0
@@ -65,7 +65,7 @@ def evaluate_decay_model():
     with open("./textdata/evaltext.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
 
-    data = data.split("\n\n")[:1000]
+    data = data.split("\n\n")
     length = len(data)
     count = 0
     correct_count = 0
