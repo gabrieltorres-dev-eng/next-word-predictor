@@ -90,8 +90,6 @@ def calculate_ngram_next_word(last_word, unigram, bigram):
 
         return words
 
-
-
 def save_top_5k():
     words = []
     with open("./probabilities_data/unigram.csv", "r", encoding="utf-8") as fb:

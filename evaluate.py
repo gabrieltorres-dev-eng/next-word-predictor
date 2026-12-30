@@ -31,5 +31,5 @@ def evaluate_ngram_next_word():
                         top_10_correct += 1
 
     return [(correct_count/total_words)*100, (top_10_correct/total_words)*100]
-
+def evaluate_decay_model():
 print(evaluate_ngram_next_word())
