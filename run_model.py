@@ -21,7 +21,9 @@ def run_model(context, wordlist, inv_wordlist, W, b):
 
 
 # load model
-W = numpy.load("./model_data/final_W.npy")
-b = numpy.load("./model_data/final_b.npy")
-wordlist = main.load_wordlist()
-inv_wordlist = {v: k for k, v in wordlist.items()}
+def load_model():
+    W = numpy.load("./model_data/final_W.npy")
+    b = numpy.load("./model_data/final_b.npy")
+    wordlist = main.load_wordlist()
+    inv_wordlist = {v: k for k, v in wordlist.items()}
+    return W, b, wordlist, inv_wordlist
