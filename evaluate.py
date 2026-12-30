@@ -39,7 +39,8 @@ def evaluate_decay_model():
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
 
     data = data.split("\n\n")
-
+    length = len(data)
+    count = 0
     correct_count = 0
     top_10_correct = 0
     total_words = 0
@@ -54,6 +55,9 @@ def evaluate_decay_model():
             for i in range(len(expected_word)):
                 if expected_word[i][0] == words[indx + 1]:
                     top_10_correct += 1
+        count += 1
+        if count % max(1, round(length/100)) == 0:
+            print(f"About {count / length * 100}% done")
 
     return [(correct_count / total_words) * 100, (top_10_correct / total_words) * 100]
 
