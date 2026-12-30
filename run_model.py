@@ -9,7 +9,9 @@ def run_model(context, wordlist, inv_wordlist, W, b):
     used = numpy.nonzero(x)[0]
     output = main.softmax(W[:, used] @ x[used] + b)
     top_10 = []
-    for ind in range(10):
+    loops = 10
+    output[0] = -1
+    for ind in range(loops):
         best_word_index = 0
         best_prob = -1.0
         for index in range(len(output)):
@@ -18,7 +20,8 @@ def run_model(context, wordlist, inv_wordlist, W, b):
                 best_word_index = index
         top_10.append([inv_wordlist[best_word_index], float(best_prob)])
         output[best_word_index] = -1.0
-        return top_10
+
+    return top_10
 
 
 
