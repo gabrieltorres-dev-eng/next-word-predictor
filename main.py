@@ -130,6 +130,28 @@ def vectorize(contextstring, wordlist):
             vector[wordlist[words[index]]] += decayfunc(length, index)
     return vector
 
+def softmax(scores):
+    e = numpy.exp(scores - numpy.max(scores))
+    return e / numpy.sum(e)
+
+def train_step(W, b, x, expected_result_index, L_rate):
+    p = softmax(W @ x + b)
+    #find if its a p of correct or incorrect word
+    for indexC in range(len(p)):
+        if indexC == expected_result_index:
+            b[indexC] = b[indexC] - L_rate * (p[indexC] - 1)
+            for indexR in range(len(x)):
+                W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC] - 1) * x[indexR]
+        else:
+            b[indexC] = b[indexC] - L_rate * (p[indexC])
+            for indexR in range(len(x)):
+                W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC]) * x[indexR]
+    return -math.log(p[expected_result_index], math.e)
+
+def train_model():
+    W = numpy.zeros((5000,5000), dtype=numpy.float32)
+    b = numpy.zeros(5000, dtype=numpy.float32)
+
 def main():
     save_top_5k()
 
