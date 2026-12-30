@@ -3,6 +3,7 @@ import re
 from operator import itemgetter
 import numpy
 from numba import njit
+from pathlib import Path
 
 #calculate prob of ngram
 def calculate_prop():
@@ -152,8 +153,13 @@ def train_step(W, b, x, expected_result_index, L_rate):
     return -math.log(p[expected_result_index])
 
 def train_model(L_rate, textdic):
-    W = numpy.zeros((5000,5000), dtype=numpy.float32)
-    b = numpy.zeros(5000, dtype=numpy.float32)
+    if Path("./model_data/final_W.npy").is_file() and Path("./model_data/final_b.npy").is_file():
+        W = numpy.load("./model_data/final_W.npy")
+        b = numpy.load("./model_data/final_b.npy")
+    else:
+        W = numpy.zeros((5000,5000), dtype=numpy.float32)
+        b = numpy.zeros(5000, dtype=numpy.float32)
+
     data = ""
     with open("./textdata/corpus.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
