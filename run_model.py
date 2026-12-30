@@ -18,6 +18,7 @@ def run_model(context, wordlist, inv_wordlist, W, b):
                 best_word_index = index
         top_10.append([inv_wordlist[best_word_index], float(best_prob)])
         output[best_word_index] = -1.0
+        return top_10
 
 
 
