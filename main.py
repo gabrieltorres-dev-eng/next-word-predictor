@@ -148,9 +148,29 @@ def train_step(W, b, x, expected_result_index, L_rate):
                 W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC]) * x[indexR]
     return -math.log(p[expected_result_index], math.e)
 
-def train_model():
+def train_model(L_rate, textdic):
     W = numpy.zeros((5000,5000), dtype=numpy.float32)
     b = numpy.zeros(5000, dtype=numpy.float32)
+    data = ""
+    with open("./textdata/corpus.txt", "r", encoding="utf-8") as fb:
+        data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
+
+
+    data = data.split("\n\n")
+    loss = 0
+
+    for paragraph_num in range(len(data)):
+        words = data[paragraph_num].split()
+        for index in range(len(words)-1):
+            expected_result_index = textdic[words[index+1]]
+            x = vectorize(" ".join(words[0:(index+1)]), textdic)
+            loss = train_step(W, b, x, expected_result_index, L_rate)
+        if (paragraph_num % round(len(data)/100)) == 0:
+            print(f"Training {paragraph_num}/{len(data)}% done with a loss of {loss}\n")
+
+
+
+
 
 def main():
     save_top_5k()
