@@ -2,6 +2,8 @@ import math
 import re
 from operator import itemgetter
 import numpy
+from numba import njit
+
 #calculate prob of ngram
 def calculate_prop():
     data = ""
@@ -130,21 +132,24 @@ def vectorize(contextstring, wordlist):
             vector[wordlist[words[index]]] += decayfunc(length, index)
     return vector
 
+@njit
 def softmax(scores):
     e = numpy.exp(scores - numpy.max(scores))
     return e / numpy.sum(e)
 
+@njit
 def train_step(W, b, x, expected_result_index, L_rate):
     p = softmax(W @ x + b)
+    used = numpy.nonzero(x)[0]
     #find if its a p of correct or incorrect word
     for indexC in range(len(p)):
         if indexC == expected_result_index:
             b[indexC] = b[indexC] - L_rate * (p[indexC] - 1)
-            for indexR in range(len(x)):
+            for indexR in used:
                 W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC] - 1) * x[indexR]
         else:
             b[indexC] = b[indexC] - L_rate * (p[indexC])
-            for indexR in range(len(x)):
+            for indexR in used:
                 W[indexC][indexR] = W[indexC][indexR] - L_rate * (p[indexC]) * x[indexR]
     return -math.log(p[expected_result_index], math.e)
 
@@ -154,28 +159,39 @@ def train_model(L_rate, textdic):
     data = ""
     with open("./textdata/corpus.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
-
-
     data = data.split("\n\n")
     loss = 0
-
+    best_loss = float("inf")
+    count = 0
     for paragraph_num in range(len(data)):
         words = data[paragraph_num].split()
+
         for index in range(len(words)-1):
             if words[index+1] not in textdic:
                 continue
             expected_result_index = textdic[words[index+1]]
             x = vectorize(" ".join(words[0:(index+1)]), textdic)
-            loss = train_step(W, b, x, expected_result_index, L_rate)
+            loss += train_step(W, b, x, expected_result_index, L_rate)
+            count += 1
         if (paragraph_num % max(1,round(len(data)/100))) == 0:
-            print(f"Training {paragraph_num}/{len(data)}% done with a loss of {loss}\n")
+            print(f"Training {paragraph_num}/{len(data)}% done with an average loss of {loss/count}\n")
+            if (loss/count) <= best_loss:
+                numpy.save(f"./model_data/HLoss({loss/count})W.npy", W)
+                numpy.save(f"./model_data/HLoss({loss/count})b.npy", b)
+                best_loss = loss/count
+            count = 0
+            loss = 0
+
+    numpy.save(f"./model_data/final_W.npy", W)
+    numpy.save(f"./model_data/final_b.npy", b)
 
 
 
 
 
 def main():
-    save_top_5k()
+    dictionary = load_wordlist()
+    train_model(0.0002,dictionary)
 
 if __name__ == "__main__":
     main()
