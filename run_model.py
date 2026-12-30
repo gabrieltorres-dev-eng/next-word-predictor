@@ -6,7 +6,8 @@ import numpy
 
 def run_model(context, wordlist, inv_wordlist, W, b):
     x = main.vectorize(context, wordlist)
-    output = main.softmax(W @ x + b)
+    used = numpy.nonzero(x)[0]
+    output = main.softmax(W[:, used] @ x[used] + b)
     top_10 = []
     for ind in range(10):
         best_word_index = 0
