@@ -20,7 +20,7 @@ $$p = \frac{e^s}{e^s + K} \qquad\Rightarrow\qquad L = -\ln p = -s + \ln(e^s + K)
  
 which makes the derivatives come out to $\frac{\partial L}{\partial W_{ij}} = (p_i - y_i)\,x_j$ and $\frac{\partial L}{\partial b_i} = p_i - y_i$.
 
-I used Claude as a writing aid to draft this README, and edited it to match my own understanding of the project.
+I used Claude as a writing aid to draft this README.
  
 ## Results
  
