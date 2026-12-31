@@ -26,7 +26,7 @@ I used Claude as a writing aid to draft this README, and edited it to match my o
  
 Both models were trained on a dump of Simple English Wikipedia and tested on two evaluation texts that neither model trained on:
  
-- **Real Wikipedia articles:** 94 English Wikipedia articles (about 40,000 words), all created years after the training dump. I also checked that none of their text appears in the training data. They're listed in `textdata/wiki_eval_pages.txt`.
+- **Real Wikipedia articles:** 94 English Wikipedia articles (about 40,000 words), all created years after the training dump. I also checked that none of their text appears in the training data. They're listed in `wiki_eval_pages.txt`.
 - **AI-generated Wikipedia-style articles:** about 500,000 words of simulated Wikipedia articles on random topics, generated with Google Gemini. Scores use the first 1,000 paragraphs.
  
 | Eval text | Model | As-is: top-1 | As-is: top-10 | Same 5,000 words: top-1 | Same 5,000 words: top-10 |
@@ -116,7 +116,7 @@ pip install numpy numba
 ## Data
  
 - **Training text:** a dump of Simple English Wikipedia from [LGDoor/Dump-of-Simple-English-Wiki](https://github.com/LGDoor/Dump-of-Simple-English-Wiki) (`corpus.txt`, about 5.4 million words). It isn't included in this repo: download it from there and save it as `textdata/corpus.txt`.
-- **Real Wikipedia evaluation text:** the 94 English Wikipedia articles listed in `textdata/wiki_eval_pages.txt`.
+- **Real Wikipedia evaluation text:** the 94 English Wikipedia articles listed in `wiki_eval_pages.txt`.
 - **AI-generated evaluation text:** about 500,000 words generated with Google Gemini, using Helium agents, from the prompt: *"A 500,000-word dataset of simulated Wikipedia article contents explaining random topics."*
  
 Wikipedia text is available under the [Creative Commons Attribution-ShareAlike license](https://creativecommons.org/licenses/by-sa/4.0/).

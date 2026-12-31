@@ -1,0 +1,97 @@
+# English Wikipedia articles used as the Wikipedia evaluation text
+# Text is from Wikipedia (https://en.wikipedia.org), available under CC BY-SA 4.0.
+# Page ID	Article title	Words
+54779816	2017–18 Austrian Cup	124
+56578996	Niklasdorf train collision	176
+57812818	Nomadelfia	186
+59577672	McCool Junction Public Schools	135
+59867613	1895 Christchurch mayoral election	817
+60504166	Boy Meets Girl (song)	318
+61502664	Grgo Ilić	513
+62890685	Joshua D. Rauh	272
+63481612	Iris Versari	585
+63595712	Talentless Nana	398
+63613115	Sparkle 3 Genesis	325
+66306962	Morten Farum House	663
+67183765	P. J. McGrath	137
+67781818	Irwin 10/4	408
+68177839	2021–22 Plunket Shield season	204
+69668987	Mimi Levin Lieber	1085
+70087781	Sandford Hydro	208
+70937245	Li Andong	172
+72171743	2022 J Awards	134
+74793901	2023 Grand Prix Cycliste de Montréal	137
+75037544	Petkum	167
+76496376	Paul Delport	132
+76503101	William Henry Williams (physician)	320
+76711352	Brice Ambina	187
+77917497	Ulrich cross	305
+81756878	Chen Kuan-ting	287
+84189550	Astron Energy Refinery	446
+55919854	Irena Bauman	472
+56136102	Line 8 (Wuhan Metro)	150
+56153751	Badminton at the 2018 Summer Youth Olympics	154
+57800921	Twinkle Andress Cavanaugh	134
+58675524	German torpedo boat T24	1887
+59532813	Grace DeGennaro	275
+60425978	Francisco de Solís	334
+60587831	Marsh Fork Elementary School	633
+61006543	Milton Ngauamo	150
+62566442	Debra Roberts	280
+63501904	The Homestead (Evanston, Illinois)	131
+64715541	Dharathula Millender	764
+67886757	Sevenger Fight	429
+69909239	2021 Atlantic 10 men's soccer tournament	317
+70378354	Inès Esménard	340
+70674727	Andre Anthony	194
+70806697	Congressional canvass for the 2022 Philippine presidential election	617
+71468452	Gabrielle Basiano	501
+73546070	Mãolee	487
+74675791	Augustana Hospital	2112
+77253031	Max Fiedler (basketball)	253
+78441165	Phunjo Jhangmu Lama	327
+81637706	Chandigarh chair	538
+83982221	Mária Simonyi	201
+84066265	SS Hornet	1736
+58750367	George Knapp (MP)	347
+58752649	Miguel Delaney	363
+63393570	Road Ends	134
+63739637	Susumu Shingu	513
+68076371	The 'Broomhandle' Mauser	221
+70749746	Nicole Eustace	900
+75362492	Roudram 2018	181
+75811412	Nada Lavrač	349
+76362597	Turkey–United Kingdom Free Trade Agreement	309
+76583576	Goodenia discophora	257
+76881599	2024 ASEAN U-16 Boys Championship	237
+77139504	Teýmur Çaryýew	241
+77215814	Echinocereus nicholii	242
+80658984	Rose and Melvin Smith	809
+82058210	Garadepe	145
+54266822	Mill Creek (Delaware River tributary)	496
+55540055	Jutta Braband	2370
+56801839	Willey House (New Hampshire)	778
+57750042	Clarence C. Caldwell	205
+58064875	2018 Asia Rugby Sevens Series	192
+60236166	Morning Star (1959 film)	143
+61015114	Amzath Basha Shaik Bepari	152
+61336361	Gloria Jharna Sarker	212
+62317260	Alex Poon	256
+64307789	Day bomber	620
+64400171	Females (Chu book)	151
+66076116	Church of St Leonard, Stowell Park	195
+66214673	Jo Kruyder-Bouman	142
+66257941	1946 Copa Escobar-Gerona	127
+66440485	Assam Jatiya Parishad	171
+66766690	Raimo Kangro	151
+67609359	Darris Nichols	275
+69417944	256th Siege Battery, Royal Garrison Artillery	2723
+69581946	USS Somersworth	459
+71231572	Slovakia–Taiwan relations	385
+71303288	1946 Maine Intercollegiate Athletic Conference football season	284
+71575851	Herman Taubeneck	438
+74124323	Datong horse	445
+76783308	G. C. Greenwalt	225
+76952693	Caroline McCaw	242
+77166484	Susan Link	123
+80119640	PMN J0948+0022	535
