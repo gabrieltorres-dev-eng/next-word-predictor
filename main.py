@@ -163,7 +163,7 @@ def train_model(L_rate, textdic):
     data = ""
     with open("./textdata/corpus.txt", "r", encoding="utf-8") as fb:
         data += re.sub(r"[^a-zA-Z0-9\s]", "", fb.read().lower().strip())
-    data = data.split("\n\n")[20000:]
+    data = data.split("\n\n")
     loss = 0
     best_loss = float("inf")
     count = 0
