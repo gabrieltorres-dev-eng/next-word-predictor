@@ -20,7 +20,7 @@ $$p = \frac{e^s}{e^s + K} \qquad\Rightarrow\qquad L = -\ln p = -s + \ln(e^s + K)
  
 which makes the derivatives come out to $\frac{\partial L}{\partial W_{ij}} = (p_i - y_i)\,x_j$ and $\frac{\partial L}{\partial b_i} = p_i - y_i$.
 
-I used Claude as a writing aid to draft this README.
+I used Claude as a english writing aid to draft this README.
  
 ## Results
  
@@ -59,7 +59,7 @@ Prediction looks up the current word and returns the most likely next words. Unk
  
 ### Model 2: decay model
  
-My own design: every earlier word in the paragraph counts, but older words count less.
+Every earlier word in the paragraph counts, but older words count less.
  
 **Input.** The context becomes a vector `x` with one slot per word in a 5,000-word vocabulary (slot 0 is `<none>`, for unknown words). Each earlier word adds to its slot:
  
