@@ -116,8 +116,8 @@ pip install numpy numba
 ## Data
  
 - **Training text:** a dump of Simple English Wikipedia from [LGDoor/Dump-of-Simple-English-Wiki](https://github.com/LGDoor/Dump-of-Simple-English-Wiki) (`corpus.txt`, about 5.4 million words). It isn't included in this repo: download it from there and save it as `textdata/corpus.txt`.
-- **Real Wikipedia evaluation text:** the 94 English Wikipedia articles listed in `wiki_eval_pages.txt`.
-- **AI-generated evaluation text:** about 500,000 words generated with Google Gemini, using Helium agents, from the prompt: *"A 500,000-word dataset of simulated Wikipedia article contents explaining random topics."*
+- **Real Wikipedia evaluation text:** the 94 English Wikipedia articles listed in `wiki_eval_pages.txt`, compiled using Gemini Carbon in Antigravity. I checked that none of their text appears in the training data.
+- **AI-generated evaluation text:** about 500,000 words generated with Google Gemini, using Helium agents in Antigravity, from the prompt: *"A 500,000-word dataset of simulated Wikipedia article contents explaining random topics."*
  
 Wikipedia text is available under the [Creative Commons Attribution-ShareAlike license](https://creativecommons.org/licenses/by-sa/4.0/).
  
